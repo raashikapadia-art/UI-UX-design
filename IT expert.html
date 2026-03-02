@@ -1,0 +1,1151 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=yes">
+    <title>Task 2: TechServe Pro - IT Service Booking App</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+            background: #0a1929;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        /* Mobile Frame */
+        .mobile-frame {
+            width: 375px;
+            max-width: 100%;
+            background: white;
+            border-radius: 40px;
+            box-shadow: 0 25px 50px -12px rgba(0,0,0,0.5);
+            overflow: hidden;
+            position: relative;
+            border: 8px solid #1a1a1a;
+        }
+
+        /* Status Bar */
+        .status-bar {
+            background: white;
+            padding: 15px 20px 10px;
+            display: flex;
+            justify-content: space-between;
+            font-size: 14px;
+            font-weight: 600;
+        }
+
+        /* Screen Container */
+        .screen {
+            padding: 0 20px 20px;
+            background: white;
+        }
+
+        /* Header */
+        .header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+        }
+
+        .header h1 {
+            font-size: 24px;
+            color: #0a1929;
+            font-weight: 700;
+        }
+
+        .profile-icon {
+            width: 45px;
+            height: 45px;
+            background: linear-gradient(135deg, #0a1929, #1a3a5f);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 20px;
+            font-weight: bold;
+        }
+
+        /* Section Title */
+        .section-title {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin: 25px 0 15px;
+        }
+
+        .section-title h2 {
+            font-size: 18px;
+            color: #0a1929;
+            font-weight: 600;
+        }
+
+        .section-title a {
+            color: #0070f3;
+            text-decoration: none;
+            font-size: 14px;
+            font-weight: 500;
+        }
+
+        /* Search Bar */
+        .search-bar {
+            background: #f5f7fa;
+            padding: 15px 20px;
+            border-radius: 30px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 20px;
+            border: 1px solid #eaeef2;
+        }
+
+        .search-bar span {
+            color: #0070f3;
+            font-size: 20px;
+        }
+
+        .search-bar input {
+            background: none;
+            border: none;
+            width: 100%;
+            font-size: 16px;
+        }
+
+        .search-bar input::placeholder {
+            color: #8a9bb5;
+        }
+
+        /* Category Chips */
+        .categories {
+            display: flex;
+            gap: 12px;
+            overflow-x: auto;
+            padding: 5px 0 15px;
+            scrollbar-width: none;
+        }
+
+        .categories::-webkit-scrollbar {
+            display: none;
+        }
+
+        .category-chip {
+            background: #f5f7fa;
+            padding: 12px 20px;
+            border-radius: 30px;
+            white-space: nowrap;
+            font-weight: 500;
+            color: #4a5a72;
+            border: 1px solid #eaeef2;
+        }
+
+        .category-chip.active {
+            background: #0070f3;
+            color: white;
+            border: none;
+        }
+
+        /* Expert Card (IT Professional) */
+        .expert-card {
+            background: white;
+            border-radius: 20px;
+            padding: 15px;
+            margin-bottom: 15px;
+            box-shadow: 0 4px 15px rgba(0,112,243,0.08);
+            display: flex;
+            gap: 15px;
+            border: 1px solid #eaeef2;
+            transition: all 0.3s;
+        }
+
+        .expert-card:hover {
+            border-color: #0070f3;
+            box-shadow: 0 8px 20px rgba(0,112,243,0.12);
+        }
+
+        .expert-avatar {
+            width: 70px;
+            height: 70px;
+            background: linear-gradient(135deg, #0a1929, #1a3a5f);
+            border-radius: 18px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 30px;
+            color: white;
+            font-weight: bold;
+        }
+
+        .expert-info {
+            flex: 1;
+        }
+
+        .expert-info h3 {
+            font-size: 16px;
+            margin-bottom: 5px;
+            color: #0a1929;
+            font-weight: 700;
+        }
+
+        .expert-specialty {
+            color: #0070f3;
+            font-size: 14px;
+            font-weight: 500;
+            margin-bottom: 5px;
+        }
+
+        .expert-rating {
+            display: flex;
+            align-items: center;
+            gap: 5px;
+            margin-bottom: 8px;
+        }
+
+        .stars {
+            color: #FFB800;
+            letter-spacing: 2px;
+        }
+
+        .rating-count {
+            color: #8a9bb5;
+            font-size: 12px;
+        }
+
+        .expert-price {
+            color: #0a1929;
+            font-weight: bold;
+            font-size: 14px;
+        }
+
+        .expert-price span {
+            color: #8a9bb5;
+            font-weight: normal;
+            font-size: 12px;
+        }
+
+        /* Badge */
+        .badge {
+            background: #e6f7e6;
+            color: #00a86b;
+            font-size: 12px;
+            padding: 4px 8px;
+            border-radius: 12px;
+            display: inline-block;
+            margin-left: 8px;
+            font-weight: 500;
+        }
+
+        /* Date Selector */
+        .date-selector {
+            margin: 20px 0;
+        }
+
+        .date-header {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 15px;
+        }
+
+        .date-header h3 {
+            font-size: 16px;
+            color: #0a1929;
+        }
+
+        .date-header span {
+            color: #0070f3;
+            font-size: 14px;
+            font-weight: 500;
+        }
+
+        .date-grid {
+            display: flex;
+            gap: 10px;
+        }
+
+        .date-item {
+            flex: 1;
+            background: #f5f7fa;
+            border-radius: 16px;
+            padding: 12px 5px;
+            text-align: center;
+            border: 1px solid #eaeef2;
+        }
+
+        .date-item.active {
+            background: #0070f3;
+            color: white;
+            border-color: #0070f3;
+        }
+
+        .date-day {
+            font-size: 12px;
+            opacity: 0.8;
+            margin-bottom: 5px;
+            text-transform: uppercase;
+            font-weight: 500;
+        }
+
+        .date-number {
+            font-size: 18px;
+            font-weight: bold;
+        }
+
+        .date-month {
+            font-size: 10px;
+            opacity: 0.8;
+        }
+
+        /* Time Slots */
+        .time-slots {
+            margin: 20px 0;
+        }
+
+        .time-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 10px;
+        }
+
+        .time-slot {
+            background: #f5f7fa;
+            border-radius: 12px;
+            padding: 14px 5px;
+            text-align: center;
+            font-size: 14px;
+            font-weight: 500;
+            border: 2px solid transparent;
+            color: #0a1929;
+        }
+
+        .time-slot.selected {
+            background: #0070f3;
+            color: white;
+        }
+
+        .time-slot.booked {
+            opacity: 0.5;
+            text-decoration: line-through;
+            background: #f0f0f0;
+            color: #999;
+            cursor: not-allowed;
+        }
+
+        /* Service Type Cards */
+        .service-type-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 12px;
+            margin: 20px 0;
+        }
+
+        .service-type-card {
+            background: #f5f7fa;
+            border-radius: 16px;
+            padding: 16px;
+            border: 2px solid transparent;
+            transition: all 0.3s;
+        }
+
+        .service-type-card.selected {
+            background: #e8f0fe;
+            border-color: #0070f3;
+        }
+
+        .service-icon {
+            font-size: 28px;
+            margin-bottom: 10px;
+        }
+
+        .service-type-card h4 {
+            font-size: 14px;
+            margin-bottom: 5px;
+            color: #0a1929;
+        }
+
+        .service-type-card p {
+            font-size: 12px;
+            color: #8a9bb5;
+        }
+
+        /* Book Button */
+        .book-button {
+            background: #0070f3;
+            color: white;
+            border: none;
+            width: 100%;
+            padding: 18px;
+            border-radius: 30px;
+            font-size: 18px;
+            font-weight: bold;
+            margin: 20px 0;
+            cursor: pointer;
+            transition: all 0.3s;
+            box-shadow: 0 4px 15px rgba(0,112,243,0.3);
+        }
+
+        .book-button:hover {
+            background: #0051b3;
+            transform: translateY(-2px);
+        }
+
+        /* Onboarding Screen */
+        .onboarding-slide {
+            text-align: center;
+            padding: 40px 0;
+        }
+
+        .onboarding-icon {
+            width: 120px;
+            height: 120px;
+            background: linear-gradient(135deg, #0a1929, #0070f3);
+            border-radius: 30px;
+            margin: 30px auto;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 50px;
+            box-shadow: 0 15px 30px rgba(0,112,243,0.3);
+        }
+
+        .onboarding-slide h2 {
+            font-size: 28px;
+            margin: 20px 0;
+            color: #0a1929;
+            font-weight: 700;
+        }
+
+        .onboarding-slide p {
+            color: #4a5a72;
+            line-height: 1.6;
+            margin-bottom: 30px;
+            padding: 0 20px;
+        }
+
+        .dot-indicator {
+            display: flex;
+            justify-content: center;
+            gap: 8px;
+            margin: 30px 0;
+        }
+
+        .dot {
+            width: 8px;
+            height: 8px;
+            border-radius: 4px;
+            background: #d0dae8;
+        }
+
+        .dot.active {
+            width: 20px;
+            background: #0070f3;
+        }
+
+        .skip-btn {
+            color: #0070f3;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 16px;
+        }
+
+        /* Login Screen */
+        .login-header {
+            margin: 40px 0;
+        }
+
+        .login-header h2 {
+            font-size: 28px;
+            margin-bottom: 10px;
+            color: #0a1929;
+            font-weight: 700;
+        }
+
+        .login-header p {
+            color: #4a5a72;
+        }
+
+        .input-field {
+            background: #f5f7fa;
+            border-radius: 20px;
+            padding: 18px 20px;
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            border: 1px solid #eaeef2;
+        }
+
+        .input-field span {
+            color: #0070f3;
+            font-size: 20px;
+        }
+
+        .input-field input {
+            background: none;
+            border: none;
+            width: 100%;
+            font-size: 16px;
+        }
+
+        .forgot-password {
+            text-align: right;
+            margin: 15px 0;
+        }
+
+        .forgot-password a {
+            color: #0070f3;
+            text-decoration: none;
+            font-size: 14px;
+        }
+
+        .login-btn {
+            background: #0070f3;
+            color: white;
+            border: none;
+            width: 100%;
+            padding: 18px;
+            border-radius: 30px;
+            font-size: 18px;
+            font-weight: bold;
+            margin: 20px 0;
+            cursor: pointer;
+        }
+
+        .signup-link {
+            text-align: center;
+            color: #4a5a72;
+        }
+
+        .signup-link a {
+            color: #0070f3;
+            text-decoration: none;
+            font-weight: 600;
+        }
+
+        /* Appointment Confirmation Screen */
+        .confirmation-card {
+            background: #f0f7ff;
+            border-radius: 25px;
+            padding: 30px;
+            text-align: center;
+            margin: 30px 0;
+            border: 2px solid #d4e4fa;
+        }
+
+        .success-icon {
+            width: 80px;
+            height: 80px;
+            background: #00a86b;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 20px;
+            color: white;
+            font-size: 40px;
+            box-shadow: 0 10px 20px rgba(0,168,107,0.2);
+        }
+
+        .appointment-detail {
+            background: white;
+            border-radius: 20px;
+            padding: 20px;
+            margin: 20px 0;
+            text-align: left;
+        }
+
+        .detail-row {
+            display: flex;
+            justify-content: space-between;
+            padding: 15px 0;
+            border-bottom: 1px solid #eaeef2;
+        }
+
+        .detail-row:last-child {
+            border-bottom: none;
+        }
+
+        .detail-label {
+            color: #4a5a72;
+            font-weight: 500;
+        }
+
+        .detail-value {
+            font-weight: 600;
+            color: #0a1929;
+        }
+
+        .tech-badge {
+            background: #e8f0fe;
+            color: #0070f3;
+            padding: 4px 12px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: 600;
+            display: inline-block;
+        }
+
+        .cancel-btn {
+            background: white;
+            color: #ff4757;
+            border: 2px solid #ff4757;
+            width: 100%;
+            padding: 15px;
+            border-radius: 30px;
+            font-size: 16px;
+            margin-top: 15px;
+            cursor: pointer;
+            font-weight: 600;
+        }
+
+        .home-btn {
+            background: #f5f7fa;
+            color: #0a1929;
+            border: none;
+            width: 100%;
+            padding: 15px;
+            border-radius: 30px;
+            font-size: 16px;
+            margin-top: 10px;
+            cursor: pointer;
+            font-weight: 600;
+        }
+
+        /* Bottom Navigation */
+        .bottom-nav {
+            display: flex;
+            justify-content: space-around;
+            padding: 15px 0;
+            background: white;
+            border-top: 1px solid #eaeef2;
+            margin-top: 20px;
+        }
+
+        .nav-item {
+            text-align: center;
+            color: #8a9bb5;
+            font-size: 12px;
+        }
+
+        .nav-item span {
+            display: block;
+            font-size: 22px;
+            margin-bottom: 5px;
+        }
+
+        .nav-item.active {
+            color: #0070f3;
+        }
+
+        /* Tab Navigation for Screens */
+        .screen-tabs {
+            display: flex;
+            background: white;
+            padding: 10px;
+            gap: 8px;
+            overflow-x: auto;
+            border-bottom: 1px solid #eaeef2;
+        }
+
+        .tab-btn {
+            padding: 10px 16px;
+            background: #f5f7fa;
+            border: none;
+            border-radius: 20px;
+            font-size: 13px;
+            white-space: nowrap;
+            cursor: pointer;
+            color: #4a5a72;
+            font-weight: 500;
+        }
+
+        .tab-btn.active {
+            background: #0070f3;
+            color: white;
+        }
+
+        /* Screen Container */
+        .screen-container {
+            position: relative;
+        }
+
+        .screen-content {
+            display: none;
+        }
+
+        .screen-content.active {
+            display: block;
+        }
+
+        /* IT Company Specific Styles */
+        .company-badge {
+            background: #0070f3;
+            color: white;
+            padding: 4px 8px;
+            border-radius: 4px;
+            font-size: 10px;
+            font-weight: 600;
+            margin-left: 5px;
+        }
+
+        .tech-stack {
+            display: flex;
+            gap: 5px;
+            margin-top: 5px;
+        }
+
+        .tech-tag {
+            background: #eaeef2;
+            padding: 4px 8px;
+            border-radius: 12px;
+            font-size: 10px;
+            color: #0a1929;
+        }
+    </style>
+</head>
+<body>
+    <div class="mobile-frame">
+        <!-- Status Bar -->
+        <div class="status-bar">
+            <span>9:41</span>
+            <span>📶 🔋 100%</span>
+        </div>
+
+        <!-- Screen Navigation Tabs (for demonstration) -->
+        <div class="screen-tabs">
+            <button class="tab-btn active" onclick="showScreen('onboarding')">1. Onboarding</button>
+            <button class="tab-btn" onclick="showScreen('login')">2. Login</button>
+            <button class="tab-btn" onclick="showScreen('services')">3. IT Experts</button>
+            <button class="tab-btn" onclick="showScreen('booking')">4. Booking</button>
+            <button class="tab-btn" onclick="showScreen('confirmation')">5. Confirmation</button>
+        </div>
+
+        <!-- Screen Container -->
+        <div class="screen-container">
+            <!-- ONBOARDING SCREEN - IT Focused -->
+            <div id="onboarding" class="screen-content active">
+                <div class="screen">
+                    <div style="text-align: right; padding: 20px 0;">
+                        <a href="#" class="skip-btn" onclick="showScreen('login'); return false;">Skip →</a>
+                    </div>
+
+                    <div class="onboarding-slide">
+                        <div class="onboarding-icon">💻</div>
+                        <h2>IT Experts On Demand</h2>
+                        <p>Connect with top-rated IT professionals for development, cybersecurity, cloud, and support services.</p>
+                        
+                        <div class="dot-indicator">
+                            <span class="dot active"></span>
+                            <span class="dot"></span>
+                            <span class="dot"></span>
+                        </div>
+
+                        <button class="book-button" onclick="showScreen('login')">Get Started</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- LOGIN SCREEN -->
+            <div id="login" class="screen-content">
+                <div class="screen">
+                    <div class="login-header">
+                        <h2>Welcome Back! 👨‍💻</h2>
+                        <p>Sign in to book IT experts</p>
+                    </div>
+
+                    <div class="input-field">
+                        <span>📧</span>
+                        <input type="email" placeholder="Work Email" value="cto@techcompany.com">
+                    </div>
+
+                    <div class="input-field">
+                        <span>🔒</span>
+                        <input type="password" placeholder="Password" value="password123">
+                    </div>
+
+                    <div class="forgot-password">
+                        <a href="#">Forgot Password?</a>
+                    </div>
+
+                    <button class="login-btn" onclick="showScreen('services')">Sign In</button>
+
+                    <div class="signup-link">
+                        New to TechServe? <a href="#" onclick="showScreen('services'); return false;">Create Account</a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- SERVICES / IT EXPERTS SELECTION SCREEN -->
+            <div id="services" class="screen-content">
+                <div class="screen">
+                    <!-- Header -->
+                    <div class="header">
+                        <h1>IT Experts</h1>
+                        <div class="profile-icon">JD</div>
+                    </div>
+
+                    <!-- Search Bar -->
+                    <div class="search-bar">
+                        <span>🔍</span>
+                        <input type="text" placeholder="Search by skill, tech stack...">
+                    </div>
+
+                    <!-- Categories (Tech Specializations) -->
+                    <div class="categories">
+                        <span class="category-chip active">All</span>
+                        <span class="category-chip">Frontend</span>
+                        <span class="category-chip">Backend</span>
+                        <span class="category-chip">DevOps</span>
+                        <span class="category-chip">Cloud</span>
+                        <span class="category-chip">Security</span>
+                        <span class="category-chip">Mobile</span>
+                        <span class="category-chip">AI/ML</span>
+                    </div>
+
+                    <!-- Top IT Experts Section -->
+                    <div class="section-title">
+                        <h2>Top Rated IT Professionals</h2>
+                        <a href="#">See All</a>
+                    </div>
+
+                    <!-- Expert Card 1 - Full Stack Developer -->
+                    <div class="expert-card" onclick="showScreen('booking')" style="cursor: pointer;">
+                        <div class="expert-avatar">👨‍💻</div>
+                        <div class="expert-info">
+                            <h3>Alex Chen <span class="badge">Top 5%</span></h3>
+                            <div class="expert-specialty">Full Stack Developer • 12+ years</div>
+                            <div class="expert-rating">
+                                <span class="stars">⭐⭐⭐⭐⭐</span>
+                                <span class="rating-count">(89 projects)</span>
+                            </div>
+                            <div class="tech-stack">
+                                <span class="tech-tag">React</span>
+                                <span class="tech-tag">Node.js</span>
+                                <span class="tech-tag">Python</span>
+                                <span class="tech-tag">AWS</span>
+                            </div>
+                            <div class="expert-price">$85 <span>/ hour</span></div>
+                        </div>
+                    </div>
+
+                    <!-- Expert Card 2 - DevOps Engineer -->
+                    <div class="expert-card" onclick="showScreen('booking')" style="cursor: pointer;">
+                        <div class="expert-avatar">👩‍💻</div>
+                        <div class="expert-info">
+                            <h3>Sarah Johnson <span class="badge">AWS Certified</span></h3>
+                            <div class="expert-specialty">DevOps • Cloud Architect</div>
+                            <div class="expert-rating">
+                                <span class="stars">⭐⭐⭐⭐⭐</span>
+                                <span class="rating-count">(67 projects)</span>
+                            </div>
+                            <div class="tech-stack">
+                                <span class="tech-tag">AWS</span>
+                                <span class="tech-tag">K8s</span>
+                                <span class="tech-tag">Terraform</span>
+                                <span class="tech-tag">Jenkins</span>
+                            </div>
+                            <div class="expert-price">$95 <span>/ hour</span></div>
+                        </div>
+                    </div>
+
+                    <!-- Expert Card 3 - Cybersecurity Specialist -->
+                    <div class="expert-card" onclick="showScreen('booking')" style="cursor: pointer;">
+                        <div class="expert-avatar">👨‍💻</div>
+                        <div class="expert-info">
+                            <h3>Michael Rodriguez <span class="badge">CISSP</span></h3>
+                            <div class="expert-specialty">Cybersecurity • Ethical Hacker</div>
+                            <div class="expert-rating">
+                                <span class="stars">⭐⭐⭐⭐</span>
+                                <span class="rating-count">(42 projects)</span>
+                            </div>
+                            <div class="tech-stack">
+                                <span class="tech-tag">Pen Testing</span>
+                                <span class="tech-tag">Firewall</span>
+                                <span class="tech-tag">SIEM</span>
+                            </div>
+                            <div class="expert-price">$110 <span>/ hour</span></div>
+                        </div>
+                    </div>
+
+                    <!-- Expert Card 4 - AI/ML Engineer -->
+                    <div class="expert-card" onclick="showScreen('booking')" style="cursor: pointer;">
+                        <div class="expert-avatar">👩‍💻</div>
+                        <div class="expert-info">
+                            <h3>Priya Patel <span class="badge">PhD</span></h3>
+                            <div class="expert-specialty">AI/ML Engineer • Data Scientist</div>
+                            <div class="expert-rating">
+                                <span class="stars">⭐⭐⭐⭐⭐</span>
+                                <span class="rating-count">(34 projects)</span>
+                            </div>
+                            <div class="tech-stack">
+                                <span class="tech-tag">TensorFlow</span>
+                                <span class="tech-tag">PyTorch</span>
+                                <span class="tech-tag">Python</span>
+                            </div>
+                            <div class="expert-price">$120 <span>/ hour</span></div>
+                        </div>
+                    </div>
+
+                    <!-- Bottom Navigation -->
+                    <div class="bottom-nav">
+                        <div class="nav-item active">
+                            <span>🏠</span>
+                            Home
+                        </div>
+                        <div class="nav-item">
+                            <span>🔍</span>
+                            Search
+                        </div>
+                        <div class="nav-item">
+                            <span>📅</span>
+                            Bookings
+                        </div>
+                        <div class="nav-item">
+                            <span>👤</span>
+                            Profile
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- BOOKING SCREEN (IT Service Booking) -->
+            <div id="booking" class="screen-content">
+                <div class="screen">
+                    <!-- Back Button -->
+                    <div class="header" style="margin-top: 10px;">
+                        <span style="font-size: 24px; cursor: pointer;" onclick="showScreen('services')">←</span>
+                        <h2>Book Expert</h2>
+                        <div style="width: 24px;"></div>
+                    </div>
+
+                    <!-- Expert Info Summary -->
+                    <div class="expert-card" style="background: #f0f7ff;">
+                        <div class="expert-avatar">👨‍💻</div>
+                        <div class="expert-info">
+                            <h3>Alex Chen</h3>
+                            <div class="expert-specialty">Full Stack Developer</div>
+                            <div class="tech-stack">
+                                <span class="tech-tag">React</span>
+                                <span class="tech-tag">Node.js</span>
+                                <span class="tech-tag">Python</span>
+                                <span class="tech-tag">AWS</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Service Type Selection (IT Specific) -->
+                    <div class="section-title">
+                        <h3>Service Type</h3>
+                    </div>
+                    <div class="service-type-grid">
+                        <div class="service-type-card selected">
+                            <div class="service-icon">💻</div>
+                            <h4>Development</h4>
+                            <p>Custom coding, features, bug fixes</p>
+                        </div>
+                        <div class="service-type-card">
+                            <div class="service-icon">🔧</div>
+                            <h4>Consultation</h4>
+                            <p>Technical advice, code review</p>
+                        </div>
+                        <div class="service-type-card">
+                            <div class="service-icon">🚀</div>
+                            <h4>DevOps</h4>
+                            <p>Deployment, CI/CD, infrastructure</p>
+                        </div>
+                        <div class="service-type-card">
+                            <div class="service-icon">🛡️</div>
+                            <h4>Security</h4>
+                            <p>Audit, penetration testing</p>
+                        </div>
+                    </div>
+
+                    <!-- Date Selection -->
+                    <div class="date-selector">
+                        <div class="date-header">
+                            <h3>Select Date</h3>
+                            <span>March 2024</span>
+                        </div>
+                        <div class="date-grid">
+                            <div class="date-item">
+                                <div class="date-day">MON</div>
+                                <div class="date-number">18</div>
+                                <div class="date-month">MAR</div>
+                            </div>
+                            <div class="date-item active">
+                                <div class="date-day">TUE</div>
+                                <div class="date-number">19</div>
+                                <div class="date-month">MAR</div>
+                            </div>
+                            <div class="date-item">
+                                <div class="date-day">WED</div>
+                                <div class="date-number">20</div>
+                                <div class="date-month">MAR</div>
+                            </div>
+                            <div class="date-item">
+                                <div class="date-day">THU</div>
+                                <div class="date-number">21</div>
+                                <div class="date-month">MAR</div>
+                            </div>
+                            <div class="date-item">
+                                <div class="date-day">FRI</div>
+                                <div class="date-number">22</div>
+                                <div class="date-month">MAR</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Time Slots -->
+                    <div class="time-slots">
+                        <div class="date-header">
+                            <h3>Available Time Slots (EST)</h3>
+                            <span>6 slots available</span>
+                        </div>
+                        <div class="time-grid">
+                            <div class="time-slot">9:00 AM</div>
+                            <div class="time-slot selected">10:00 AM</div>
+                            <div class="time-slot">11:00 AM</div>
+                            <div class="time-slot">1:00 PM</div>
+                            <div class="time-slot">2:00 PM</div>
+                            <div class="time-slot">3:00 PM</div>
+                            <div class="time-slot booked">4:00 PM</div>
+                            <div class="time-slot booked">5:00 PM</div>
+                            <div class="time-slot">6:00 PM</div>
+                        </div>
+                    </div>
+
+                    <!-- Duration -->
+                    <div style="margin: 20px 0;">
+                        <div class="section-title">
+                            <h3>Session Duration</h3>
+                        </div>
+                        <div style="display: flex; gap: 10px;">
+                            <button style="flex:1; padding: 12px; background: #f5f7fa; border: 2px solid transparent; border-radius: 12px; font-weight: 600;">1 hour</button>
+                            <button style="flex:1; padding: 12px; background: #0070f3; color: white; border: 2px solid #0070f3; border-radius: 12px; font-weight: 600;">2 hours</button>
+                            <button style="flex:1; padding: 12px; background: #f5f7fa; border: 2px solid transparent; border-radius: 12px; font-weight: 600;">4 hours</button>
+                        </div>
+                    </div>
+
+                    <!-- Project Details -->
+                    <div class="input-field" style="margin: 20px 0;">
+                        <span>📝</span>
+                        <input type="text" placeholder="Brief project description (optional)">
+                    </div>
+
+                    <!-- Price Summary -->
+                    <div style="background: #f5f7fa; padding: 20px; border-radius: 16px; margin: 20px 0;">
+                        <div style="display: flex; justify-content: space-between; margin-bottom: 10px;">
+                            <span>Rate: $85/hour</span>
+                            <span>2 hours</span>
+                        </div>
+                        <div style="display: flex; justify-content: space-between; font-weight: bold; font-size: 18px;">
+                            <span>Total:</span>
+                            <span>$170.00</span>
+                        </div>
+                    </div>
+
+                    <!-- Book Button -->
+                    <button class="book-button" onclick="showScreen('confirmation')">Confirm Booking →</button>
+                </div>
+            </div>
+
+            <!-- CONFIRMATION SCREEN -->
+            <div id="confirmation" class="screen-content">
+                <div class="screen">
+                    <div class="confirmation-card">
+                        <div class="success-icon">✓</div>
+                        <h2 style="margin-bottom: 10px;">Expert Booked!</h2>
+                        <p style="color: #4a5a72;">Your IT consultation is confirmed</p>
+
+                        <div class="appointment-detail">
+                            <div class="detail-row">
+                                <span class="detail-label">Expert</span>
+                                <span class="detail-value">Alex Chen <span class="tech-badge">Full Stack</span></span>
+                            </div>
+                            <div class="detail-row">
+                                <span class="detail-label">Service</span>
+                                <span class="detail-value">Development (2 hours)</span>
+                            </div>
+                            <div class="detail-row">
+                                <span class="detail-label">Date</span>
+                                <span class="detail-value">Tuesday, March 19, 2024</span>
+                            </div>
+                            <div class="detail-row">
+                                <span class="detail-label">Time</span>
+                                <span class="detail-value">10:00 AM - 12:00 PM EST</span>
+                            </div>
+                            <div class="detail-row">
+                                <span class="detail-label">Meeting Link</span>
+                                <span class="detail-value" style="color: #0070f3;">Zoom link sent</span>
+                            </div>
+                            <div class="detail-row">
+                                <span class="detail-label">Total</span>
+                                <span class="detail-value">$170.00</span>
+                            </div>
+                        </div>
+
+                        <div style="background: #e8f0fe; padding: 15px; border-radius: 12px; margin: 20px 0;">
+                            <p style="color: #0070f3; font-weight: 600;">📧 Confirmation email sent to john@company.com</p>
+                        </div>
+
+                        <button class="book-button" style="background: #00a86b;" onclick="showScreen('services')">View My Bookings</button>
+                        <button class="home-btn" onclick="showScreen('services')">Browse More Experts</button>
+                        <button class="cancel-btn" onclick="if(confirm('Cancel this booking?')) showScreen('services')">Cancel Booking</button>
+                    </div>
+
+                    <!-- Bottom Navigation -->
+                    <div class="bottom-nav">
+                        <div class="nav-item">
+                            <span>🏠</span>
+                            Home
+                        </div>
+                        <div class="nav-item">
+                            <span>🔍</span>
+                            Search
+                        </div>
+                        <div class="nav-item active">
+                            <span>📅</span>
+                            Bookings
+                        </div>
+                        <div class="nav-item">
+                            <span>👤</span>
+                            Profile
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        function showScreen(screenId) {
+            // Hide all screens
+            document.querySelectorAll('.screen-content').forEach(screen => {
+                screen.classList.remove('active');
+            });
+            
+            // Show selected screen
+            document.getElementById(screenId).classList.add('active');
+            
+            // Update tab buttons
+            document.querySelectorAll('.tab-btn').forEach((btn, index) => {
+                btn.classList.remove('active');
+                if (screenId === 'onboarding' && index === 0) btn.classList.add('active');
+                if (screenId === 'login' && index === 1) btn.classList.add('active');
+                if (screenId === 'services' && index === 2) btn.classList.add('active');
+                if (screenId === 'booking' && index === 3) btn.classList.add('active');
+                if (screenId === 'confirmation' && index === 4) btn.classList.add('active');
+            });
+        }
+    </script>
+</body>
+</html>
